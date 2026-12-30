@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d16">
+<meta name="theme-color" content="#09090d">
 <title>Entre Eras — Uma aventura no universo de Jão</title>
 <link rel="stylesheet" href="jaoclicker.css"><script src="script.js" defer></script>
 </head>
@@ -10,16 +10,17 @@
 <main class="shell">
 <header class="top"><a class="brand" href="./"><span class="brand-mark">J</span><span>ENTRE <b>ERAS</b></span></a><span class="top-note">UMA AVENTURA MUSICAL</span><button id="sound" class="sound" aria-label="Ativar ou desativar som">♫ SOM: ON</button></header>
 <section id="menu" class="screen menu">
-<div class="menu-copy"><span class="eyebrow">UM JOGO DE FÃ • NÃO OFICIAL</span><h1>Uma vida.<br><i>Quatro eras.</i><br>Uma aventura.</h1><p> atravesse mundos inspirados nos álbuns de Jão, encontre fragmentos de memória e descubra o que existe além do palco.</p><button id="start" class="primary">COMEÇAR A JORNADA <span>→</span></button><small>WASD ou setas para mover · Espaço para pular</small></div>
-<div class="era-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cover-stack"><img src="fotocas/LOBOS.png" alt="Lobos"><img src="fotocas/ANTIHEROI.png" alt="Anti-Herói"><img src="fotocas/PIRATA.png" alt="Pirata"><img src="fotocas/SUPER.png" alt="SUPER"></div><span class="art-caption">A MÚSICA É O CAMINHO</span></div>
+<div class="menu-copy"><span class="eyebrow">UMA EXPERIÊNCIA INSPIRADA EM JÃO</span><h1>Entre uma era<br>e <i>outra.</i></h1><p>Quatro universos. Uma jornada. Atravesse cenários, supere desafios e reúna as memórias que fazem cada história valer a pena.</p><div class="menu-actions"><button id="start" class="primary">INICIAR JORNADA <span>↗</span></button><span class="playtime">4 CAPÍTULOS <b>•</b> PLATAFORMA 2D</span></div><div class="keyboard-hint"><span>← →</span> MOVER <span>SPACE</span> PULAR</div></div>
+<div class="hero-visual"><div class="hero-photo"></div><div class="photo-shade"></div><div class="hero-caption"><span>O UNIVERSO DE</span><strong>JÃO</strong></div><div class="hero-index">01 <i>/</i> 04</div><div class="cover-rail"><div class="cover-item"><img src="fotocas/LOBOS.png" alt=""><span>01 · LOBOS</span></div><div class="cover-item"><img src="fotocas/ANTIHEROI.png" alt=""><span>02 · ANTI-HERÓI</span></div><div class="cover-item"><img src="fotocas/PIRATA.png" alt=""><span>03 · PIRATA</span></div><div class="cover-item"><img src="fotocas/SUPER.png" alt=""><span>04 · SUPER</span></div></div></div>
+<div class="menu-bottom"><span>UMA VIAGEM POR QUATRO DISCOS</span><span>DESLIZE PELAS MEMÓRIAS. ENCONTRE SEU CAMINHO.</span></div>
 </section>
 <section id="game" class="screen game-screen" hidden>
-<div class="hud"><div><span class="eyebrow" id="chapter">CAPÍTULO 01</span><strong id="level-name">LOBOS</strong></div><div class="collect"><span>✦</span><b id="score">0 / 5</b><small>FRAGMENTOS</small></div><button id="pause" class="pause">Ⅱ</button></div>
+<div class="hud"><div class="hud-title"><span class="eyebrow" id="chapter">CAPÍTULO 01</span><strong id="level-name">LOBOS</strong></div><div class="collect"><span>✦</span><b id="score">0 / 5</b><small>MEMÓRIAS ENCONTRADAS</small></div><button id="pause" class="pause" aria-label="Pausar">Ⅱ</button></div>
 <div class="canvas-wrap"><canvas id="world" width="960" height="540" aria-label="Jogo de plataforma"></canvas><div id="message" class="message" hidden></div></div>
-<div class="controls"><span>← → ou A / D <small>MOVER</small></span><span>ESPAÇO / ↑ <small>PULAR</small></span><button id="restart">RECOMEÇAR FASE ↻</button></div>
+<div class="controls"><span><b>← →</b> <small>MOVER</small></span><span><b>ESPAÇO</b> <small>PULAR</small></span><button id="restart">REINICIAR FASE ↻</button></div>
 <div class="touch"><button data-key="left">←</button><button data-key="right">→</button><button data-key="jump">↑</button></div>
 </section>
-<section id="ending" class="screen ending" hidden><span class="eyebrow">FIM DE JORNADA</span><h2>O que fica<br><i>é o que a gente sente.</i></h2><p>Você atravessou as quatro eras e encontrou todos os fragmentos. A próxima história começa quando a música toca.</p><button id="again" class="primary">JOGAR NOVAMENTE →</button></section>
+<section id="ending" class="screen ending" hidden><span class="eyebrow">VOCÊ CHEGOU AO FIM</span><h2>Algumas histórias<br><i>ficam com a gente.</i></h2><p>Você atravessou as quatro eras e encontrou todas as memórias. Obrigado por fazer parte dessa viagem.</p><button id="again" class="primary">REVIVER A JORNADA <span>↗</span></button></section>
 <footer><span>ENTRE ERAS</span><span>Projeto de fã inspirado na discografia e estética de Jão. Sem vínculo oficial com o artista.</span></footer>
 </main>
 </body></html>
