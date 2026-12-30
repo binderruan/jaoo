@@ -22,28 +22,28 @@ function hit(a,b){return a.x+a.w>b.x&&a.x<b.x+b.w&&a.y+a.h>b.y&&a.y<b.y+b.h}
 function draw(){
 const t=performance.now()/1000;
 const palettes=[
-{top:'#b9c8d0',bottom:'#e7d8c1',far:'#8b9a88',ground:'#6c5948',light:'#f6df9b'},
-{top:'#b8c9d8',bottom:'#e9d9d1',far:'#a4a6ae',ground:'#71636a',light:'#f4c5bd'},
-{top:'#8fcbd0',bottom:'#e5d6b7',far:'#4f9ca0',ground:'#785a42',light:'#fff0bb'},
-{top:'#91c8e5',bottom:'#f8c78e',far:'#83a76e',ground:'#987044',light:'#ffe3a0'}];
+{top:'#83c9f2',bottom:'#e8f5ff',far:'#78a979',ground:'#8b6748',light:'#ffe78c'},
+{top:'#9bcdf5',bottom:'#f7e5ed',far:'#9a9dbd',ground:'#92727f',light:'#fff0a6'},
+{top:'#45c6d2',bottom:'#d7f5ed',far:'#268e9a',ground:'#a77b4e',light:'#fff2a1'},
+{top:'#62b8ee',bottom:'#fff0bd',far:'#72ad69',ground:'#b38a4d',light:'#fff18a'}];
 const p=palettes[level],g=ctx.createLinearGradient(0,0,0,540);g.addColorStop(0,p.top);g.addColorStop(1,p.bottom);ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
 ctx.save();ctx.fillStyle=p.light;ctx.shadowColor=p.light;ctx.shadowBlur=35;ctx.beginPath();ctx.arc(760,105,58,0,Math.PI*2);ctx.fill();ctx.restore();
 ctx.save();ctx.translate(-cam*.13,0);
-for(let i=0;i<9;i++){let x=i*330-30,y=75+(i%3)*42;ctx.fillStyle='#ffffff77';ctx.beginPath();ctx.ellipse(x,y,65,17,0,0,Math.PI*2);ctx.ellipse(x+35,y-10,42,20,0,0,Math.PI*2);ctx.ellipse(x+70,y,58,15,0,0,Math.PI*2);ctx.fill()}
+for(let i=0;i<9;i++){let x=i*330-30,y=75+(i%3)*42;ctx.fillStyle='#ffffffcc';ctx.beginPath();ctx.ellipse(x,y,65,17,0,0,Math.PI*2);ctx.ellipse(x+35,y-10,42,20,0,0,Math.PI*2);ctx.ellipse(x+70,y,58,15,0,0,Math.PI*2);ctx.fill()}
 ctx.fillStyle=p.far;ctx.beginPath();ctx.moveTo(0,340);for(let x=0;x<=3000;x+=120)ctx.lineTo(x,275+Math.sin(x*.006+level)*35);ctx.lineTo(3000,540);ctx.lineTo(0,540);ctx.fill();
 if(level===0){for(let i=0;i<34;i++){let x=i*95+25,h=80+(i*37)%110;ctx.fillStyle=i%2?'#49634f':'#64785d';ctx.fillRect(x,340-h*.45,12,h*.45);ctx.beginPath();ctx.moveTo(x-34,340-h*.3);ctx.lineTo(x+6,340-h);ctx.lineTo(x+46,340-h*.3);ctx.fill()}}
-if(level===1){for(let i=0;i<8;i++){let x=i*360+80,y=235+(i%2)*40;ctx.fillStyle='#ffffff66';ctx.beginPath();ctx.ellipse(x,y,95,23,0,0,Math.PI*2);ctx.ellipse(x+45,y-12,60,25,0,0,Math.PI*2);ctx.fill()}}
-if(level===2){for(let i=0;i<10;i++){let x=i*300;ctx.strokeStyle='#ffffff88';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,330+(i%3)*18);ctx.quadraticCurveTo(x+65,310+(i%3)*18,x+130,330+(i%3)*18);ctx.stroke()}for(let i=0;i<5;i++){let x=i*570+190;ctx.strokeStyle='#594b3e';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x,300);ctx.lineTo(x,190);ctx.stroke();ctx.fillStyle='#f7e8c6';ctx.beginPath();ctx.moveTo(x+4,198);ctx.lineTo(x+70,250);ctx.lineTo(x+4,250);ctx.fill()}}
+if(level===1){for(let i=0;i<8;i++){let x=i*360+80,y=235+(i%2)*40;ctx.fillStyle='#ffffffbb';ctx.beginPath();ctx.ellipse(x,y,95,23,0,0,Math.PI*2);ctx.ellipse(x+45,y-12,60,25,0,0,Math.PI*2);ctx.fill()}}
+if(level===2){for(let i=0;i<10;i++){let x=i*300;ctx.strokeStyle='#ffffffdd';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,330+(i%3)*18);ctx.quadraticCurveTo(x+65,310+(i%3)*18,x+130,330+(i%3)*18);ctx.stroke()}for(let i=0;i<5;i++){let x=i*570+190;ctx.strokeStyle='#594b3e';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x,300);ctx.lineTo(x,190);ctx.stroke();ctx.fillStyle='#f7e8c6';ctx.beginPath();ctx.moveTo(x+4,198);ctx.lineTo(x+70,250);ctx.lineTo(x+4,250);ctx.fill()}}
 if(level===3){for(let i=0;i<15;i++){let x=i*220;ctx.fillStyle='#6d915d';ctx.beginPath();ctx.ellipse(x+50,345,120,35,0,0,Math.PI*2);ctx.fill()}ctx.strokeStyle='#795b3e';ctx.lineWidth=5;for(let y of [300,325]){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(3000,y);ctx.stroke()}for(let x=40;x<3000;x+=180){ctx.fillStyle='#795b3e';ctx.fillRect(x,282,8,65)}}
 ctx.restore();
 ctx.save();ctx.translate(-cam,0);
-platforms.forEach(pl=>{ctx.fillStyle=p.ground;ctx.fillRect(pl.x,pl.y,pl.w,pl.h);ctx.fillStyle=level===2?'#d8b77b':level===3?'#e7bd79':level===0?'#9aa47a':'#d9a3a0';ctx.fillRect(pl.x,pl.y,pl.w,7);ctx.fillStyle='#ffffff45';for(let x=pl.x+12;x<pl.x+pl.w-8;x+=28)ctx.fillRect(x,pl.y+13,12,3)});
+platforms.forEach(pl=>{ctx.fillStyle=p.ground;ctx.fillRect(pl.x,pl.y,pl.w,pl.h);ctx.fillStyle=level===2?'#d8b77b':level===3?'#e7bd79':level===0?'#9aa47a':'#d9a3a0';ctx.fillRect(pl.x,pl.y,pl.w,7);ctx.fillStyle='#ffffff99';for(let x=pl.x+12;x<pl.x+pl.w-8;x+=28)ctx.fillRect(x,pl.y+13,12,3)});
 hazards.forEach(h=>{ctx.fillStyle='#74515a';ctx.beginPath();ctx.moveTo(h.x,h.y+h.h);ctx.lineTo(h.x+h.w/2,h.y);ctx.lineTo(h.x+h.w,h.y+h.h);ctx.fill();ctx.strokeStyle='#fff2d0';ctx.lineWidth=2;ctx.stroke()});
 shards.forEach(s=>{if(s.got)return;const bob=Math.sin(t*2+s.phase)*5;ctx.save();ctx.translate(s.x,s.y+bob);ctx.rotate(t*.8);ctx.fillStyle=p.light;ctx.shadowColor=p.light;ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(11,0);ctx.lineTo(0,14);ctx.lineTo(-11,0);ctx.closePath();ctx.fill();ctx.restore()});
 ctx.fillStyle='#fff8e8';ctx.fillRect(exit.x,exit.y,6,80);ctx.fillStyle=level===2?'#e85f55':level===3?'#df765e':'#c85c70';ctx.beginPath();ctx.moveTo(exit.x+6,exit.y);ctx.lineTo(exit.x+56,exit.y+16);ctx.lineTo(exit.x+6,exit.y+32);ctx.fill();drawPlayer(chapters[level]);ctx.restore();
-ctx.fillStyle='#3b332c';ctx.font='700 12px DM Sans';ctx.fillText('ENCONTRE OS 5 FRAGMENTOS E ALCANCE A BANDEIRA',24,28);ctx.fillStyle='#ffffffbb';ctx.fillRect(24,40,150,5);ctx.fillStyle=p.far;ctx.fillRect(24,40,150*shardCount/5,5);
+ctx.fillStyle='#183447';ctx.font='700 12px DM Sans';ctx.fillText('ENCONTRE OS 5 FRAGMENTOS E ALCANCE A BANDEIRA',24,28);ctx.fillStyle='#ffffff';ctx.fillRect(24,40,150,5);ctx.fillStyle=p.far;ctx.fillRect(24,40,150*shardCount/5,5);
 }
-function drawPlayer(c){const x=player.x,y=player.y;ctx.save();ctx.translate(x+14,y);ctx.fillStyle='#17121b';ctx.beginPath();ctx.ellipse(0,45,14,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f1c5b5';ctx.beginPath();ctx.arc(0,-34,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#34202e';ctx.beginPath();ctx.arc(-1,-38,11,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle=c.accent;ctx.fillRect(-10,-22,20,27);ctx.fillStyle='#201827';ctx.fillRect(-9,4,7,12);ctx.fillRect(3,4,7,12);ctx.fillStyle='#f1c5b5';ctx.fillRect(player.face*5,-38,2,2);ctx.restore()}
+function drawPlayer(c){const x=player.x,y=player.y;ctx.save();ctx.translate(x+14,y);ctx.fillStyle='#34495e55';ctx.beginPath();ctx.ellipse(0,45,15,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f2c6a9';ctx.beginPath();ctx.arc(0,-34,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#49352f';ctx.beginPath();ctx.arc(-1,-38,11,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle=c.accent;ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.fillRect(-10,-22,20,27);ctx.strokeRect(-10,-22,20,27);ctx.fillStyle='#34445a';ctx.fillRect(-9,4,7,12);ctx.fillRect(3,4,7,12);ctx.fillStyle='#253447';ctx.fillRect(-11,15,9,4);ctx.fillRect(2,15,9,4);ctx.fillStyle='#ffffff';ctx.fillRect(player.face*5,-38,3,3);ctx.restore()}
 function keyDown(e){if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '||e.key==='ArrowUp'||e.key==='w'||e.key==='W')jump();if(e.key==='Escape')togglePause()}
 function keyUp(e){keys[e.key]=false}
 document.addEventListener('keydown',keyDown);document.addEventListener('keyup',keyUp);
