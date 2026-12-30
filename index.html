@@ -2,20 +2,24 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#170f1d"><title>Jão Clicker — A sua era começa agora</title>
+<meta name="theme-color" content="#100d16">
+<title>Entre Eras — Uma aventura no universo de Jão</title>
 <link rel="stylesheet" href="jaoclicker.css"><script src="script.js" defer></script>
 </head>
 <body>
-<main class="game">
-<header class="header"><a class="logo" href="#"><span class="logo-icon">J</span><span>JÃO <b>CLICKER</b></span></a><div class="header-right"><span id="save-label">Progresso salvo automaticamente</span><button id="save" class="quiet">Salvar</button></div></header>
-<section class="intro"><div><span class="kicker">UM UNIVERSO DE MÚSICA, FÃS E CONQUISTAS</span><h1>Construa sua<br><em>própria era.</em></h1><p>Comece lançando músicas, conquiste ouvintes e transforme cada play em um passo rumo aos grandes palcos.</p></div>
-<div class="stats"><div><small>STREAMS</small><strong id="streams">0</strong><span>acumulados</span></div><div><small>STREAMS / SEG</small><strong id="sps">0</strong><span>produção</span></div><div><small>POR CLIQUE</small><strong id="power">1</strong><span>cada play</span></div></div></section>
-<nav class="nav"><button class="nav-btn active" data-page="palco">Palco</button><button class="nav-btn" data-page="carreira">Carreira</button><button class="nav-btn" data-page="melhorias">Melhorias</button><button class="nav-btn" data-page="colecao">Coleção</button></nav>
-<section class="page active" id="palco"><div class="stage"><div class="stage-top"><span><i></i> AO VIVO</span><span id="era-label">ERA: COMEÇO</span></div><div class="disc-wrap"><button id="play" class="disc" aria-label="Clique para ganhar streams"><img src="fotocas/lobosCD.png" alt="Disco do álbum Lobos"></button></div><div class="stage-bottom"><h2 id="stage-title">Todo começo tem um primeiro play.</h2><p>Clique no disco e faça o público ouvir sua música.</p><div class="meter"><span id="meter-fill"></span></div><small id="goal">Próxima conquista: 10 streams</small></div></div>
-<aside class="side"><span class="kicker">SUA TRAJETÓRIA</span><h2 id="milestone">Primeiro lançamento</h2><p id="milestone-desc">Junte streams para lançar seu primeiro single.</p><div class="side-line"></div><div class="mini-stat"><span>Fãs conquistados</span><b id="fans">0</b></div><div class="mini-stat"><span>Projetos lançados</span><b id="projects">0</b></div><div class="tip">DICA <p>Invista em singles, clipes e shows para gerar streams automaticamente.</p></div></aside></section>
-<section class="page" id="carreira"><div class="page-heading"><div><span class="kicker">CADA LANÇAMENTO CONTA</span><h2>Construa sua carreira</h2></div><p>Invista seus streams em projetos que aumentam seu alcance.</p></div><div id="career-list" class="cards"></div></section>
-<section class="page" id="melhorias"><div class="page-heading"><div><span class="kicker">MAIS FORTE A CADA ERA</span><h2>Melhorias</h2></div><p>Desbloqueie vantagens para acelerar sua caminhada.</p></div><div id="upgrade-list" class="cards"></div></section>
-<section class="page" id="colecao"><div class="page-heading"><div><span class="kicker">SUA HISTÓRIA EM DISCOS</span><h2>Coleção de eras</h2></div><p>Conquiste marcos e acompanhe sua evolução.</p></div><div id="album-list" class="album-list"></div></section>
-<footer><span>JÃO CLICKER</span><span>Jogo de fã, inspirado na obra e na estética musical de Jão. Não oficial.</span><button id="reset" class="quiet">Recomeçar</button></footer>
-</main><div id="toast" class="toast" role="status"></div>
+<main class="shell">
+<header class="top"><a class="brand" href="./"><span class="brand-mark">J</span><span>ENTRE <b>ERAS</b></span></a><span class="top-note">UMA AVENTURA MUSICAL</span><button id="sound" class="sound" aria-label="Ativar ou desativar som">♫ SOM: ON</button></header>
+<section id="menu" class="screen menu">
+<div class="menu-copy"><span class="eyebrow">UM JOGO DE FÃ • NÃO OFICIAL</span><h1>Uma vida.<br><i>Quatro eras.</i><br>Uma aventura.</h1><p> atravesse mundos inspirados nos álbuns de Jão, encontre fragmentos de memória e descubra o que existe além do palco.</p><button id="start" class="primary">COMEÇAR A JORNADA <span>→</span></button><small>WASD ou setas para mover · Espaço para pular</small></div>
+<div class="era-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cover-stack"><img src="fotocas/LOBOS.png" alt="Lobos"><img src="fotocas/ANTIHEROI.png" alt="Anti-Herói"><img src="fotocas/PIRATA.png" alt="Pirata"><img src="fotocas/SUPER.png" alt="SUPER"></div><span class="art-caption">A MÚSICA É O CAMINHO</span></div>
+</section>
+<section id="game" class="screen game-screen" hidden>
+<div class="hud"><div><span class="eyebrow" id="chapter">CAPÍTULO 01</span><strong id="level-name">LOBOS</strong></div><div class="collect"><span>✦</span><b id="score">0 / 5</b><small>FRAGMENTOS</small></div><button id="pause" class="pause">Ⅱ</button></div>
+<div class="canvas-wrap"><canvas id="world" width="960" height="540" aria-label="Jogo de plataforma"></canvas><div id="message" class="message" hidden></div></div>
+<div class="controls"><span>← → ou A / D <small>MOVER</small></span><span>ESPAÇO / ↑ <small>PULAR</small></span><button id="restart">RECOMEÇAR FASE ↻</button></div>
+<div class="touch"><button data-key="left">←</button><button data-key="right">→</button><button data-key="jump">↑</button></div>
+</section>
+<section id="ending" class="screen ending" hidden><span class="eyebrow">FIM DE JORNADA</span><h2>O que fica<br><i>é o que a gente sente.</i></h2><p>Você atravessou as quatro eras e encontrou todos os fragmentos. A próxima história começa quando a música toca.</p><button id="again" class="primary">JOGAR NOVAMENTE →</button></section>
+<footer><span>ENTRE ERAS</span><span>Projeto de fã inspirado na discografia e estética de Jão. Sem vínculo oficial com o artista.</span></footer>
+</main>
 </body></html>
