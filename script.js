@@ -8,7 +8,7 @@ const chapters=[
 ];
 let level=0,player,platforms,shards,hazards,exit,cam=0,keys={},paused=false,started=false,muted=false,raf,last=0,shardCount=0;
 const images=chapters.map(c=>{const i=new Image();i.src=c.cover;return i});
-function begin(){level=0;shardCount=0;$('menu').hidden=true;$('ending').hidden=true;$('game').hidden=false;loadLevel(true)}
+function begin(){level=0;shardCount=0;started=false;paused=false;$('menu').hidden=true;$('menu').style.display='none';$('ending').hidden=true;$('ending').style.display='none';$('game').hidden=false;$('game').style.display='block';loadLevel(true)}
 function loadLevel(first=false){const c=chapters[level];$('chapter').textContent=c.tag;$('level-name').textContent=c.name;shards=[];hazards=[];platforms=[{x:0,y:470,w:380,h:70},{x:430,y:415,w:170,h:22},{x:680,y:355,w:150,h:22},{x:900,y:420,w:170,h:22},{x:1160,y:365,w:160,h:22},{x:1400,y:300,w:160,h:22},{x:1650,y:420,w:230,h:70},{x:1950,y:360,w:180,h:22},{x:2220,y:420,w:400,h:70}];
 player={x:65,y:410,vx:0,vy:0,w:28,h:48,ground:false,face:1};for(let i=0;i<5;i++){const p=platforms[[1,2,3,5,7][i]];shards.push({x:p.x+p.w/2,y:p.y-35,r:12,got:false,phase:i})}hazards=[{x:370,y:448,w:45,h:22},{x:850,y:398,w:45,h:22},{x:1320,y:448,w:55,h:22},{x:1860,y:448,w:55,h:22}];exit={x:2480,y:340,w:55,h:80};cam=0;paused=false;shardCount=0;updateHud();if(first)showMessage('COMEÇOU A JORNADA',c.story,'ENTRAR NA ERA',()=>{hideMessage();started=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)});else{started=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}}
 function showMessage(title,body,button,action){const box=$('message');box.innerHTML='<span class="eyebrow">'+chapters[level].tag+'</span><h2>'+title+'</h2><p>'+body+'</p><button class="primary">'+button+' →</button>';box.hidden=false;box.querySelector('button').onclick=action}
@@ -47,6 +47,6 @@ function drawPlayer(c){const x=player.x,y=player.y;ctx.save();ctx.translate(x+14
 function keyDown(e){if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '||e.key==='ArrowUp'||e.key==='w'||e.key==='W')jump();if(e.key==='Escape')togglePause()}
 function keyUp(e){keys[e.key]=false}
 document.addEventListener('keydown',keyDown);document.addEventListener('keyup',keyUp);
-$('start').onclick=begin;$('again').onclick=begin;$('pause').onclick=togglePause;$('restart').onclick=()=>loadLevel();$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'♫ SOM: OFF':'♫ SOM: ON'};
+$('start').addEventListener('click',e=>{e.preventDefault();begin()});$('again').addEventListener('click',e=>{e.preventDefault();begin()});$('pause').onclick=togglePause;$('restart').onclick=()=>loadLevel();$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'♫ SOM: OFF':'♫ SOM: ON'};
 document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key==='left'?'ArrowLeft':b.dataset.key==='right'?'ArrowRight':'ArrowUp';b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;if(k==='ArrowUp')jump()});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
 })();
