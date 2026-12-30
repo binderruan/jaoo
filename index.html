@@ -1,49 +1,21 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jão Clicker</title>
-    <script src="script.js" defer></script>
-    <link rel="stylesheet" href="jaoclicker.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170f1d"><title>Jão Clicker — A sua era começa agora</title>
+<link rel="stylesheet" href="jaoclicker.css"><script src="script.js" defer></script>
 </head>
 <body>
-    <div class="clicker">
-        <div class="infobar">
-            <button class="escolha" onclick="troca(event, 'info')">Info</button>
-            um jogo por saulo @guiltysanto
-            <button class="escolha" onclick="troca(event, 'config')">Configurações</button>
-        </div>
-        <div class="aba" id="info">um jogo clicker inspirado no cantor jão</div>
-        <div class="aba" id="config">
-            <button onclick="salvar()">salvar jogo</button>
-            skins
-        </div>
-        <div class="aba" id="loja">
-            <div style="padding: 4%;">Lojão</div>
-            <div id="loboloja"></div>
-        </div>
-        <div class="aba" style="background: none;" id="click">
-            <div class="dados">
-                <h1>JÃO CLICKER</h1>
-                <h2>streams: <span id="streams">0</span></h2>
-                <h4>streams por segundo: <span id="sps">0</span></h4>
-            </div>
-            <div class="cd" id="cd">
-                <img id="imagem" src="fotocas/lobosCD.png" alt="CD do álbum Lobos">
-            </div>
-            <div class="correcao"></div>
-        </div>
-        <div class="aba" id="aprimoramentos"></div>
-        <div class="navbar">
-            <button class="escolha" onclick="troca(event, 'loja')">Loja</button>
-            <button class="escolha" onclick="troca(event, 'click')" id="padrao">
-                <img class="normal" src="fotocas/cdnormal.png" alt="">
-                <img class="select" src="fotocas/cdselecionado.png" alt="">
-                <h3>Clicar</h3>
-            </button>
-            <button class="escolha" onclick="troca(event, 'aprimoramentos')">Aprimoramentos</button>
-        </div>
-    </div>
-</body>
-</html>
+<main class="game">
+<header class="header"><a class="logo" href="#"><span class="logo-icon">J</span><span>JÃO <b>CLICKER</b></span></a><div class="header-right"><span id="save-label">Progresso salvo automaticamente</span><button id="save" class="quiet">Salvar</button></div></header>
+<section class="intro"><div><span class="kicker">UM UNIVERSO DE MÚSICA, FÃS E CONQUISTAS</span><h1>Construa sua<br><em>própria era.</em></h1><p>Comece lançando músicas, conquiste ouvintes e transforme cada play em um passo rumo aos grandes palcos.</p></div>
+<div class="stats"><div><small>STREAMS</small><strong id="streams">0</strong><span>acumulados</span></div><div><small>STREAMS / SEG</small><strong id="sps">0</strong><span>produção</span></div><div><small>POR CLIQUE</small><strong id="power">1</strong><span>cada play</span></div></div></section>
+<nav class="nav"><button class="nav-btn active" data-page="palco">Palco</button><button class="nav-btn" data-page="carreira">Carreira</button><button class="nav-btn" data-page="melhorias">Melhorias</button><button class="nav-btn" data-page="colecao">Coleção</button></nav>
+<section class="page active" id="palco"><div class="stage"><div class="stage-top"><span><i></i> AO VIVO</span><span id="era-label">ERA: COMEÇO</span></div><div class="disc-wrap"><button id="play" class="disc" aria-label="Clique para ganhar streams"><img src="fotocas/lobosCD.png" alt="Disco do álbum Lobos"></button></div><div class="stage-bottom"><h2 id="stage-title">Todo começo tem um primeiro play.</h2><p>Clique no disco e faça o público ouvir sua música.</p><div class="meter"><span id="meter-fill"></span></div><small id="goal">Próxima conquista: 10 streams</small></div></div>
+<aside class="side"><span class="kicker">SUA TRAJETÓRIA</span><h2 id="milestone">Primeiro lançamento</h2><p id="milestone-desc">Junte streams para lançar seu primeiro single.</p><div class="side-line"></div><div class="mini-stat"><span>Fãs conquistados</span><b id="fans">0</b></div><div class="mini-stat"><span>Projetos lançados</span><b id="projects">0</b></div><div class="tip">DICA <p>Invista em singles, clipes e shows para gerar streams automaticamente.</p></div></aside></section>
+<section class="page" id="carreira"><div class="page-heading"><div><span class="kicker">CADA LANÇAMENTO CONTA</span><h2>Construa sua carreira</h2></div><p>Invista seus streams em projetos que aumentam seu alcance.</p></div><div id="career-list" class="cards"></div></section>
+<section class="page" id="melhorias"><div class="page-heading"><div><span class="kicker">MAIS FORTE A CADA ERA</span><h2>Melhorias</h2></div><p>Desbloqueie vantagens para acelerar sua caminhada.</p></div><div id="upgrade-list" class="cards"></div></section>
+<section class="page" id="colecao"><div class="page-heading"><div><span class="kicker">SUA HISTÓRIA EM DISCOS</span><h2>Coleção de eras</h2></div><p>Conquiste marcos e acompanhe sua evolução.</p></div><div id="album-list" class="album-list"></div></section>
+<footer><span>JÃO CLICKER</span><span>Jogo de fã, inspirado na obra e na estética musical de Jão. Não oficial.</span><button id="reset" class="quiet">Recomeçar</button></footer>
+</main><div id="toast" class="toast" role="status"></div>
+</body></html>
